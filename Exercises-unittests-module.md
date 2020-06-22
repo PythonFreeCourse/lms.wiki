@@ -26,7 +26,7 @@ for pk in solutions:
     tasks.run_tests_for_solution.apply_async(args=(pk.id,))
 ```
 
-## Check how many test results there is for each exercise
+## Check how many test results there returned for each exercise
 
 ```sql
 SELECT COUNT(*)
