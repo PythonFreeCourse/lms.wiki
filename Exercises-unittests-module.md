@@ -25,3 +25,23 @@ from lms.lmstests.public.unittests import tasks
 for pk in solutions:
     tasks.run_tests_for_solution.apply_async(args=(pk.id,))
 ```
+
+## Check how many test results there is for each exercise
+
+```sql
+SELECT COUNT(*)
+FROM exercisetestname, exercisetest, solutionexercisetestexecution
+WHERE exercisetestname.exercise_test_id = exercisetest.id
+      AND solutionexercisetestexecution.exercise_test_name_id = exercisetestname.id
+      AND exercisetest.exercise_id IN (118);
+```
+
+## Remove test results of specific exercise:
+
+```sql
+DELETE
+FROM exercisetestname, exercisetest, solutionexercisetestexecution
+WHERE exercisetestname.exercise_test_id = exercisetest.id
+      AND solutionexercisetestexecution.exercise_test_name_id = exercisetestname.id
+      AND exercisetest.exercise_id IN (118);
+```
