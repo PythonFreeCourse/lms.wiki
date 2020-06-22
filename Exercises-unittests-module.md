@@ -38,9 +38,9 @@ WHERE exercisetestname.exercise_test_id = exercisetest.id
 
 ## Remove test results of specific exercise:
 
-```sql
-DELETE
-FROM exercisetestname, exercisetest, solutionexercisetestexecution
+```
+DELETE FROM solutionexercisetestexecution
+USING exercisetestname, exercisetest
 WHERE exercisetestname.exercise_test_id = exercisetest.id
       AND solutionexercisetestexecution.exercise_test_name_id = exercisetestname.id
       AND exercisetest.exercise_id IN (118);
